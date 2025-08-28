@@ -1,0 +1,10 @@
+{
+  "appName": "wiselab_flutter",
+  "ok": "Okay",
+  "back": "Back",
+  "save": "Save",
+  "close": "Close",
+  "cancel": "Cancel",
+  "search": "Search",
+  "networkErrorSomethingWentWrong": "Something went wrong, please try again later."
+}
