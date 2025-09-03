@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  //dark theme
-  static const primary = Color(0xFF1b212d);
-  static const secondary = Color(0xFF475161);
-  static const tertiary = Color(0xFF7887A0);
-  static const backgroundColor = Colors.blueGrey;
-
-  //light theme
-  static const primaryLight = Color(0xFFCDD4E3);
-  static const secondaryLight = Color(0xFFE9EDF6);
-  static const tertiaryLight = Color(0xFFF0F4FA);
-  static const backgroundColorLight = Color(0xFFf1f4f9);
+  static const white = Colors.white;
+  static const black = Colors.black;
+  static const blackPearl = Color.fromRGBO(27, 33, 45, 1);
+  static const sanJuan = Color.fromRGBO(71, 81, 97, 1);
+  static const shadowBlue = Color.fromRGBO(120, 135, 160, 1);
+  static const periwinkle = Color.fromRGBO(205, 212, 227, 1);
+  static const solitude = Color.fromRGBO(233, 237, 246, 1);
+  static const catskillWhite = Color.fromRGBO(240, 244, 250, 1);
 }

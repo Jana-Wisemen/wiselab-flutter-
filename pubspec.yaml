@@ -42,7 +42,9 @@ dependencies:
   # Logging
   talker_flutter: ^4.9.3
 
-dev_dependencies: 
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
   # Code generation
   build_runner: ^2.5.4
 

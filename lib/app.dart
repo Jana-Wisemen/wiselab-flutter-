@@ -7,6 +7,7 @@ import 'package:wiselab_flutter/features/shared/shared.dart';
 import 'package:wiselab_flutter/generated/l10n.dart';
 import 'package:wiselab_flutter/router/app_router_service.dart';
 import 'package:wiselab_flutter/router/route_observer.dart';
+import 'package:wiselab_flutter/theme/app_theme.dart';
 import 'package:wiselab_flutter/theme/theme.dart';
 
 import 'flavors.dart';
@@ -27,7 +28,6 @@ class App extends ConsumerWidget {
             return MaterialApp.router(
               title: F.appName,
               theme: AppTheme.lightTheme,
-              darkTheme: AppTheme.darkTheme,
               localizationsDelegates: const [
                 S.delegate,
                 GlobalMaterialLocalizations.delegate,
@@ -36,17 +36,15 @@ class App extends ConsumerWidget {
                 DefaultMaterialLocalizations.delegate,
               ],
               supportedLocales: S.delegate.supportedLocales,
-              routerConfig: ref.watch(appRouterServiceProvider).config(
+              routerConfig: ref
+                  .watch(appRouterServiceProvider)
+                  .config(
                     deepLinkBuilder: (deepLink) => deepLink,
-                    navigatorObservers: () => [
-                      AppRouterObserver(),
-                    ],
-                    
-                    reevaluateListenable: ReevaluateListenable.stream(
-                      ref.watch(protectedClientProvider).authenticationStatus,
-                    ),
-                    
-                  // ignore: require_trailing_commas
+                    navigatorObservers: () => [AppRouterObserver()],
+
+                    reevaluateListenable: ReevaluateListenable.stream(ref.watch(protectedClientProvider).authenticationStatus),
+
+                    // ignore: require_trailing_commas
                   ),
             );
           },
@@ -56,25 +54,16 @@ class App extends ConsumerWidget {
   }
 }
 
-Widget _flavorBanner({
-  required Widget child,
-  bool show = true,
-}) =>
-    show && F.appFlavor != Flavor.PRODUCTION
-        ? Directionality(
-            textDirection: TextDirection.ltr,
-            child: Banner(
-              location: BannerLocation.topStart,
-              message: F.bannerName!,
-              color: const Color(0xFF7D1B1A),
-              textStyle: const TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 11.0,
-                letterSpacing: 1.0,
-                color: Colors.white,
-              ),
-              textDirection: TextDirection.ltr,
-              child: child,
-            ),
-          )
-        : child;
+Widget _flavorBanner({required Widget child, bool show = true}) => show && F.appFlavor != Flavor.PRODUCTION
+    ? Directionality(
+        textDirection: TextDirection.ltr,
+        child: Banner(
+          location: BannerLocation.topStart,
+          message: F.bannerName!,
+          color: const Color(0xFF7D1B1A),
+          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 11.0, letterSpacing: 1.0, color: Colors.white),
+          textDirection: TextDirection.ltr,
+          child: child,
+        ),
+      )
+    : child;

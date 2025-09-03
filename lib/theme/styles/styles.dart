@@ -1,17 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:wiselab_flutter/theme/text_styles/app_text_styles.dart';
 import 'package:wiselab_flutter/theme/theme.dart';
 
-InputDecoration textFieldDecoration({
-  String? label,
-  String? hintText,
-  Color? fillColor,
-  bool noStroke = false,
-}) {
+InputDecoration textFieldDecoration({String? label, String? hintText, Color? fillColor, bool noStroke = false}) {
   final border = OutlineInputBorder(
-    borderSide: BorderSide(
-      color: const Color(0xFFCFD4DC),
-      width: noStroke ? 0 : 1,
-    ),
+    borderSide: BorderSide(color: const Color(0xFFCFD4DC), width: noStroke ? 0 : 1),
     borderRadius: BorderRadius.circular(10),
   );
 
@@ -21,15 +14,13 @@ InputDecoration textFieldDecoration({
     labelText: label,
     hintText: hintText,
     hintStyle: AppStyles.hint,
-    floatingLabelBehavior:
-        hintText != null ? FloatingLabelBehavior.always : null,
+    floatingLabelBehavior: hintText != null ? FloatingLabelBehavior.always : null,
     labelStyle: AppStyles.label,
     border: border,
     focusedBorder: border,
     enabledBorder: border,
     disabledBorder: border,
-    errorBorder:
-        border.copyWith(borderSide: const BorderSide(color: Colors.red)),
+    errorBorder: border.copyWith(borderSide: const BorderSide(color: Colors.red)),
     errorStyle: const TextStyle(color: Colors.red),
     focusedErrorBorder: border,
     focusColor: Colors.black,

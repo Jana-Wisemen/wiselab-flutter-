@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:wiselab_flutter/theme/colors/app_colors.dart';
 
 class AppTheme {
   static ThemeData baseTheme = ThemeData(
@@ -9,19 +10,16 @@ class AppTheme {
     splashFactory: Platform.isIOS ? NoSplash.splashFactory : null, //remove ripple effect on InkWell buttons on IOS
   );
 
-  //dark theme
-  static ThemeData darkTheme = baseTheme.copyWith(
-    brightness: Brightness.dark,
-    colorScheme: const ColorScheme.dark(
-        // TODO(Anyone): set dark theme values
-        ),
-  );
-
   //light theme
   static ThemeData lightTheme = baseTheme.copyWith(
     brightness: Brightness.light,
     colorScheme: const ColorScheme.light(
-        // TODO(Anyone): set light theme values
-        ),
+      primary: AppColors.sanJuan,
+      secondary: AppColors.blackPearl,
+      onPrimary: AppColors.catskillWhite,
+      primaryContainer: AppColors.shadowBlue,
+      onPrimaryContainer: AppColors.periwinkle,
+      tertiary: AppColors.solitude,
+    ),
   );
 }
